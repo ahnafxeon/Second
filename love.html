@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Love Me? ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff9ecf,#f482bd,#fabcea,#926198);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+.signature{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    padding:10px 22px;
+    border-radius:30px;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    letter-spacing:1px;
+    text-shadow:0 2px 8px rgba(0,0,0,.3);
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+    z-index:1000;
+}
+.container{
+position:relative;
+text-align:center;
+padding:40px;
+width:550px;
+border-radius:30px;
+background:rgba(255,255,255,.2);
+backdrop-filter:blur(15px);
+box-shadow:0 15px 35px rgba(0,0,0,.2);
+}
+
+h1{
+font-size:45px;
+color:white;
+margin-bottom:25px;
+text-shadow:2px 2px 10px rgba(0,0,0,.3);
+}
+
+.bear{
+font-size:130px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(-12px);
+}
+}
+
+p{
+color:white;
+font-size:22px;
+margin:15px 0 35px;
+}
+
+button{
+padding:15px 45px;
+font-size:22px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+transition:.3s;
+font-weight:bold;
+}
+
+#yes{
+background:#ff2d75;
+color:white;
+margin-right:30px;
+}
+
+#yes:hover{
+transform:scale(1.1);
+background:#ff0d61;
+}
+
+#no{
+position:absolute;
+background:#444;
+color:white;
+}
+
+#message{
+margin-top:35px;
+font-size:35px;
+color:white;
+font-weight:bold;
+display:none;
+animation:pop .6s;
+}
+
+@keyframes pop{
+0%{transform:scale(0);}
+100%{transform:scale(1);}
+}
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:float linear infinite;
+opacity:.8;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:0;}
+20%{opacity:1;}
+100%{transform:translateY(-120vh);opacity:0;}
+}
+
+/* Teddy crying animation */
+.crying{
+animation:shake .4s infinite;
+}
+
+
+@keyframes shake{
+0%{transform:translateX(0);}
+25%{transform:translateX(-4px);}
+50%{transform:translateX(4px);}
+75%{transform:translateX(-4px);}
+100%{transform:translateX(0);}
+}
+
+.tear,.heart,.star{position:fixed;pointer-events:none}
+.tear{width:8px;height:16px;background:#6fd3ff;border-radius:50%;animation:tear 1.2s forwards}
+@keyframes tear{
+    to{transform:translateY(90px);opacity:0}
+}
+.star{position:fixed;pointer-events:none}
+.star{
+    color:#920e0e;
+    animation:tw 1s infinite
+}
+@keyframes tw{50%{opacity:.2}}
+
+</style>
+
+</head>
+<body>
+<div class="signature">✨ Made by Ahnaf ✨</div>
+<script>for(let i=0;i<40;i++){let s=document.createElement('div');s.className='star';s.textContent='✦';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.animationDelay=Math.random()*2+'s';document.body.appendChild(s)}</script>
+<div class="container">
+
+<div class="bear" id="bear">🧸</div>
+
+<h1>Do You Love Me Saba? ❤️</h1>
+
+<p>You only have one correct answer... 🥺💖</p>
+
+<button id="yes">YES ❤️</button>
+<button id="no">NO 💔</button>
+
+<div id="message">
+🥰 Yay!! I knew it! ❤️<br><br>
+You just made my day! 💕✨
+</div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const msg = document.getElementById("message");
+const question = document.querySelector("h1");
+const para = document.querySelector("p");
+const bear = document.getElementById("bear");
+
+const emotionalMessages = [
+"🥺 Hey sis... don't be so mean!",
+"💔 My little teddy can't handle a NO...",
+"😢 Come on, you're my favorite sister!",
+"🤍 Sisters are supposed to be on my side!",
+"🥹 Just press YES and make me smile!",
+"🌸 You know you're awesome, right?",
+"💕 One tiny YES won't hurt!",
+"🧸 Teddy is getting sad because of you...",
+"✨ Please don't break my tiny heart!",
+"😊 I know you secretly want to press YES!",
+"💖 You're the best sister in the world!",
+"🥺 Don't leave your sibling heartbroken!",
+"🌹 A YES will make today extra special!",
+"🎀 Come on... make your teddy happy!",
+"❤️ I believe you'll choose the right answer!"
+];
+
+let count = 0;
+
+function moveButton() {
+    const container = document.querySelector(".container");
+    const cRect = container.getBoundingClientRect();
+
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+    const padding = 20;
+
+    const x = cRect.left + padding +
+        Math.random() * (cRect.width - btnWidth - padding * 2);
+
+    const y = cRect.top + padding +
+        Math.random() * (cRect.height - btnHeight - padding * 2);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+moveButton();
+
+function bearCry() {
+
+    bear.classList.add("crying");
+
+    const rect = bear.getBoundingClientRect();
+
+    // Left eye
+    createTear(rect.left + rect.width * 0.52, rect.top + rect.height * 0.40);
+
+    // Right eye
+    createTear(rect.left + rect.width * 0.47, rect.top + rect.height * 0.40);
+
+    setTimeout(() => {
+        bear.classList.remove("crying");
+    }, 700);
+}
+
+function createTear(x, y) {
+
+    const tear = document.createElement("div");
+
+    tear.className = "tear";
+    tear.innerHTML = "";
+
+    tear.style.left = x + "px";
+    tear.style.top = y + "px";
+
+    document.body.appendChild(tear);
+
+    setTimeout(() => {
+        tear.remove();
+    }, 1500);
+}
+
+setTimeout(()=>{
+bear.classList.remove("crying");
+},800);
+
+
+function showEmotionalMessage() {
+para.innerHTML = emotionalMessages[count % emotionalMessages.length];
+bearCry();
+count++;
+moveButton();
+}
+
+document.addEventListener("mousemove", (e) => {
+const rect = noBtn.getBoundingClientRect();
+
+const dx = e.clientX - (rect.left + rect.width / 2);
+const dy = e.clientY - (rect.top + rect.height / 2);
+
+const distance = Math.sqrt(dx * dx + dy * dy);
+
+if (distance < 120) {
+showEmotionalMessage();
+}
+});
+
+noBtn.addEventListener("click", function(e) {
+e.preventDefault();
+showEmotionalMessage();
+});
+
+noBtn.addEventListener("mouseover", showEmotionalMessage);
+
+yesBtn.onclick = function() {
+question.innerHTML = "Awww ❤️";
+
+msg.innerHTML = `
+🌸 Awww!! ❤️<br><br>
+
+Thank you, my amazing sister! 💕<br><br>
+
+No matter how much we argue or tease each other,
+you'll always be one of the most important people in my life. ❤️<br><br>
+
+Thank you for always being there.
+Love you, Sis! ❤️🌸
+`;
+
+msg.style.display = "block";
+para.innerHTML = "❤️ Thank you for choosing YES ❤️";
+
+document.body.style.background =
+"linear-gradient(45deg,#ff4b91,#ff9ecf,#ffc2e2)";
+
+noBtn.style.display = "none";
+
+for (let i = 0; i < 150; i++) {
+let heart = document.createElement("div");
+heart.innerHTML = "❤️";
+heart.className = "heart";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.animationDuration =
+(3 + Math.random() * 4) + "s";
+heart.style.fontSize =
+(15 + Math.random() * 35) + "px";
+document.body.appendChild(heart);
+}
+};
+</script>
+
+</body>
+</html>
